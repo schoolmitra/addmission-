@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bihar Govt. School – Admission Registration Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2a5e;
+  --navy2: #1a3a6b;
+  --gold: #c9933a;
+  --gold2: #f0c060;
+  --green: #15803d;
+  --green-bg: #dcfce7;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --border: #dde3ef;
+  --text: #1e293b;
+  --muted: #64748b;
+  --bg: #eef2f9;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  font-family: 'Poppins','Noto Sans Devanagari',sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.school-header {
+  background: linear-gradient(160deg,#071829 0%,#0f2347 45%,#1a3a6b 100%);
+  position: relative;
+  overflow: hidden;
+}
+.school-header::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(201,147,58,0.13) 0%, transparent 60%);
+  pointer-events:none;
+}
+.tricolor-stripe {
+  height:5px;
+  background:linear-gradient(90deg,#FF6B00 33.3%,#fff 33.3% 66.6%,#138808 66.6%);
+}
+.header-body {
+  padding:18px 20px 0;
+  position:relative; z-index:1;
+  display:flex; gap:14px; align-items:center;
+}
+.hlogo {
+  width:68px; height:68px; border-radius:50%; flex-shrink:0;
+  background:linear-gradient(135deg,#c9933a,#f0c060,#c9933a);
+  display:flex; align-items:center; justify-content:center;
+  font-size:30px;
+  box-shadow:0 0 0 3px rgba(201,147,58,0.3),0 4px 20px rgba(0,0,0,0.4);
+}
+.htext { flex:1; }
+.hname-hi {
+  font-family:'Noto Sans Devanagari',sans-serif;
+  font-size:17px; font-weight:800; color:#fff;
+  line-height:1.25; text-shadow:0 2px 8px rgba(0,0,0,0.5);
+}
+.hname-en {
+  font-size:11px; font-weight:700; color:var(--gold2);
+  letter-spacing:1.2px; text-transform:uppercase; margin-top:3px;
+}
+.hbadges { display:flex; flex-wrap:wrap; gap:5px 10px; margin-top:6px; }
+.hbadge {
+  font-size:10px; color:rgba(255,255,255,0.8);
+  background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);
+  border-radius:20px; padding:2px 9px;
+}
+.hdivider {
+  height:1px; margin:12px 18px 0;
+  background:linear-gradient(90deg,transparent,rgba(201,147,58,0.7),transparent);
+}
+.hbanner {
+  text-align:center; padding:9px 16px;
+  font-size:10.5px; font-weight:600; letter-spacing:1.8px; color:#f0d9aa;
+  text-transform:uppercase;
+}
+
+/* ── STEPS ── */
+.container { max-width:620px; margin:0 auto; padding:14px 14px 40px; }
+.steps {
+  display:flex; align-items:center; justify-content:center;
+  background:white; border-radius:14px; padding:12px 14px;
+  margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.step { display:flex; flex-direction:column; align-items:center; gap:3px; flex:1; }
+.step-dot {
+  width:26px; height:26px; border-radius:50%;
+  background:var(--border); color:var(--muted);
+  font-size:11px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .3s;
+}
+.step.active .step-dot { background:var(--navy); color:#fff; }
+.step.done   .step-dot { background:var(--green); color:#fff; }
+.step-label  { font-size:9px; color:var(--muted); font-weight:500; text-align:center; line-height:1.2; }
+.step.active .step-label { color:var(--navy); font-weight:700; }
+.step.done   .step-label { color:var(--green); }
+.step-line   { height:2px; flex:.5; background:var(--border); margin-bottom:14px; transition:background .3s; }
+.step-line.done { background:var(--green); }
+
+/* ── CARD ── */
+.card {
+  background:white; border-radius:14px;
+  padding:18px; margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.card-title {
+  display:flex; align-items:center; gap:10px;
+  border-bottom:1.5px solid var(--border); padding-bottom:12px; margin-bottom:14px;
+}
+.card-icon {
+  width:34px; height:34px; border-radius:9px;
+  background:var(--navy); display:flex; align-items:center; justify-content:center;
+  font-size:17px; flex-shrink:0;
+}
+.card-title h3 { font-size:13px; font-weight:700; color:var(--navy); }
+.card-title p  { font-size:10.5px; color:var(--muted); margin-top:1px; }
+
+/* ── FIELDS ── */
+.field { margin-bottom:12px; }
+.field label { display:flex; align-items:baseline; gap:5px; margin-bottom:5px; }
+.field label .en  { font-size:11.5px; font-weight:600; color:var(--text); }
+.field label .hi  { font-family:'Noto Sans Devanagari',sans-serif; font-size:10.5px; color:var(--muted); }
+.field label .req { color:var(--red); font-size:12px; }
+.field input,.field select,.field textarea {
+  width:100%; padding:10px 12px;
+  border:1.5px solid var(--border); border-radius:9px;
+  font-family:'Poppins',sans-serif; font-size:13.5px;
+  color:var(--text); background:#fafbfc; outline:none;
+  transition:all .2s; -webkit-appearance:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus {
+  border-color:var(--navy); background:#fff;
+  box-shadow:0 0 0 3px rgba(15,42,94,0.08);
+}
+.field input.err  { border-color:var(--red); background:var(--red-bg); }
+.field input.ok   { border-color:var(--green); }
+.field select {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 13px center; padding-right:34px; cursor:pointer;
+}
+.field textarea { resize:vertical; min-height:72px; }
+.two-col   { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+.field-hint  { font-size:10.5px; color:var(--muted); margin-top:3px; }
+.field-error { font-size:10.5px; color:var(--red); margin-top:3px; display:none; }
+.field-error.show { display:block; }
+
+/* ── PHOTO BOX ── */
+.photo-row { display:flex; gap:14px; align-items:flex-start; }
+.photo-box {
+  width:88px; height:104px; border:2px dashed var(--border); border-radius:9px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; position:relative; overflow:hidden; flex-shrink:0;
+  background:#fafbfc; transition:all .2s;
+}
+.photo-box:hover { border-color:var(--navy); }
+.photo-box input { position:absolute; inset:0; opacity:0; cursor:pointer; z-index:2; }
+.photo-box span  { font-size:10px; color:var(--muted); font-weight:500; margin-top:4px; z-index:1; }
+#photo-preview { width:100%; height:100%; object-fit:cover; display:none; position:absolute; inset:0; z-index:3; }
+.photo-rules p  { font-size:11px; color:var(--muted); line-height:1.9; }
+.photo-rules strong { color:var(--text); }
+
+/* ── UPLOAD BOX ── */
+.upload-box {
+  border:2px dashed var(--border); border-radius:10px;
+  padding:14px; text-align:center; cursor:pointer;
+  transition:all .2s; background:#fafbfc; position:relative; overflow:hidden; display:block;
+}
+.upload-box:hover { border-color:var(--navy); background:#f0f4ff; }
+.upload-box input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.upload-box .up-icon  { font-size:22px; margin-bottom:3px; }
+.upload-box .up-title { font-size:11.5px; font-weight:600; color:var(--navy); }
+.upload-box .up-sub   { font-size:10px; color:var(--muted); margin-top:2px; }
+.upload-box.done      { border-color:var(--green); border-style:solid; background:var(--green-bg); }
+.upload-box.done .up-title { color:var(--green); }
+.up-preview { display:none; margin-top:8px; }
+.up-preview img { max-height:80px; border-radius:6px; border:1px solid var(--border); object-fit:contain; }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  width:100%; padding:14px;
+  background:linear-gradient(135deg,var(--navy),#2952a3);
+  color:#fff; border:none; border-radius:11px;
+  font-family:'Poppins',sans-serif; font-size:14px; font-weight:700;
+  cursor:pointer; transition:all .3s; position:relative; overflow:hidden;
+}
+.btn-primary::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--gold); }
+.btn-primary:hover  { transform:translateY(-1px); box-shadow:0 6px 18px rgba(15,42,94,0.3); }
+.btn-primary:active { transform:none; }
+.btn-secondary {
+  width:100%; padding:12px; background:#fff; color:var(--navy);
+  border:2px solid var(--navy); border-radius:11px;
+  font-family:'Poppins',sans-serif; font-size:13px; font-weight:600;
+  cursor:pointer; margin-top:10px; transition:all .2s;
+}
+.btn-secondary:hover { background:#f0f4ff; }
+.btn-print {
+  width:100%; padding:15px;
+  background:linear-gradient(135deg,#15803d,#166534);
+  color:#fff; border:none; border-radius:11px;
+  font-family:'Poppins',sans-serif; font-size:15px; font-weight:700;
+  cursor:pointer; transition:all .3s; margin-bottom:10px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-print:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(21,128,61,0.35); }
+
+/* ── DECLARE ── */
+.declare-wrap {
+  display:flex; align-items:center; gap:12px;
+  padding:13px; border:2px solid var(--border); border-radius:11px;
+  cursor:pointer; transition:all .2s; background:#fafbfc;
+}
+.declare-wrap:hover,.declare-wrap.on { border-color:var(--green); background:var(--green-bg); }
+.cbox {
+  width:26px; height:26px; border-radius:7px; border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; transition:all .25s; background:#fff; font-size:15px;
+}
+.declare-wrap.on .cbox { background:var(--green); border-color:var(--green); animation:pop .3s ease; }
+@keyframes pop { 0%{transform:scale(.7)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+.declare-text { font-size:11.5px; font-weight:600; color:var(--text); line-height:1.5; }
+
+/* ── SCREENS ── */
+.screen     { display:none; }
+.screen.active { display:block; }
+
+/* ── SUCCESS ── */
+.success-banner {
+  background:linear-gradient(135deg,#071829,var(--navy));
+  border-radius:14px; padding:22px 18px; color:#fff;
+  text-align:center; margin-bottom:12px; position:relative; overflow:hidden;
+}
+.success-banner::before {
+  content:''; position:absolute; top:-30px; right:-30px;
+  width:110px; height:110px; border-radius:50%; background:rgba(255,255,255,0.05);
+}
+.success-banner .sl { font-size:10.5px; opacity:.7; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px; }
+.success-banner .sn { font-size:28px; font-weight:800; color:var(--gold2); letter-spacing:1px; }
+.success-banner .ss { font-size:13px; opacity:.8; margin-top:4px; }
+.success-banner .sd { font-size:10.5px; opacity:.6; margin-top:4px; }
+.save-note {
+  background:#fff8e1; border:1.5px solid #f0c060; border-radius:11px;
+  padding:12px 14px; font-size:12px; line-height:1.7; margin-bottom:12px;
+}
+.sum-card { background:#fff; border-radius:14px; padding:16px; box-shadow:0 1px 4px rgba(0,0,0,0.06); margin-bottom:12px; }
+.sum-card h3 { font-size:13px; font-weight:700; color:var(--navy); margin-bottom:10px; }
+.sum-row { display:flex; justify-content:space-between; align-items:flex-start; padding:7px 0; border-bottom:1px solid var(--border); font-size:12px; }
+.sum-row:last-child { border-bottom:none; }
+.sum-row .sl2 { color:var(--muted); font-weight:500; flex-shrink:0; min-width:120px; }
+.sum-row .sv  { font-weight:600; color:var(--text); text-align:right; }
+
+/* ── RADIO GROUP ── */
+.radio-group {
+  display:flex; gap:10px; flex-wrap:wrap;
+}
+.radio-option {
+  display:flex; align-items:center; gap:9px;
+  padding:10px 16px; border:2px solid var(--border); border-radius:10px;
+  cursor:pointer; transition:all .2s; background:#fafbfc; flex:1; min-width:120px;
+  font-size:13px; font-weight:600; color:var(--text);
+  user-select:none;
+}
+.radio-option:hover { border-color:var(--navy); background:#f0f4ff; }
+.radio-option.selected { border-color:var(--navy); background:#eef2fb; }
+.radio-circle {
+  width:20px; height:20px; border-radius:50%;
+  border:2px solid var(--border); background:#fff;
+  flex-shrink:0; transition:all .2s;
+  display:flex; align-items:center; justify-content:center;
+}
+.radio-option.selected .radio-circle {
+  border-color:var(--navy);
+  background:var(--navy);
+  box-shadow: inset 0 0 0 4px #fff;
+}
+
+/* ── SUBJECT COMBINATION ── */
+.subj-info-box {
+  background: #eef2fb; border:1.5px solid var(--navy);
+  border-radius:9px; padding:10px 12px; margin-bottom:10px;
+  font-size:11.5px; line-height:1.8;
+}
+.subj-info-box strong { color:var(--navy); font-size:12px; }
+.subj-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;
+}
+.subj-chip {
+  display:flex; align-items:center; gap:8px;
+  padding:9px 12px; border:1.5px solid var(--border); border-radius:9px;
+  cursor:pointer; background:#fafbfc; transition:all .2s;
+  font-size:12px; font-weight:500; color:var(--text);
+}
+.subj-chip:hover { border-color:var(--navy); background:#f0f4ff; }
+.subj-chip.chosen { border-color:var(--navy); background:#eef2fb; font-weight:700; color:var(--navy); }
+.subj-chip.mandatory { border-color:var(--green); background:var(--green-bg); color:var(--green); cursor:default; font-weight:600; }
+.subj-chip .sc-box {
+  width:16px; height:16px; border-radius:4px; border:1.5px solid var(--border);
+  flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  font-size:10px; background:#fff;
+}
+.subj-chip.chosen .sc-box { background:var(--navy); border-color:var(--navy); color:#fff; }
+.subj-chip.mandatory .sc-box { background:var(--green); border-color:var(--green); color:#fff; }
+
+/* ── STREAM SECTION ── */
+#stream-section { display:none; }
+#subject-section { display:none; }
+
+/* ════════════════════════════════
+   PRINT STYLES
+   ════════════════════════════════ */
+@media print {
+  body > * { display:none !important; }
+  #print-page { display:block !important; }
+}
+
+#print-page {
+  display:none;
+  font-family: Arial, 'Noto Sans Devanagari', sans-serif;
+  font-size:10.5px; color:#000;
+  padding:12mm 14mm;
+  background:#fff;
+}
+
+.pr-tricolor {
+  height:5px;
+  background:linear-gradient(90deg,#FF6B00 33.3%,#fff 33.3% 66.6%,#138808 66.6%);
+  margin-bottom:8px;
+}
+.pr-header {
+  text-align:center;
+  border-bottom:2px solid #000;
+  padding-bottom:9px; margin-bottom:10px;
+}
+.pr-school { font-size:15px; font-weight:bold; text-transform:uppercase; font-family:'Noto Sans Devanagari',Arial,sans-serif; }
+.pr-sub    { font-size:10px; margin-top:2px; }
+.pr-title  { font-size:12.5px; font-weight:bold; text-decoration:underline; text-transform:uppercase; margin-top:5px; }
+.pr-regbox { border:2px solid #000; display:inline-block; padding:3px 16px; font-size:13px; font-weight:bold; margin-top:5px; }
+
+.pr-top-row { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
+.pr-photo-box {
+  width:85px; height:105px; border:1.5px solid #000;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; overflow:hidden;
+}
+.pr-photo-box img { width:100%; height:100%; object-fit:cover; }
+.pr-photo-text { font-size:9px; color:#888; text-align:center; }
+
+.pr-sec { font-size:10.5px; font-weight:bold; background:#000; color:#fff; padding:2px 8px; margin:7px 0 4px; }
+.pr-table { width:100%; border-collapse:collapse; margin-bottom:5px; }
+.pr-table td { border:1px solid #999; padding:3.5px 6px; font-size:10px; vertical-align:top; }
+.pr-table td.lbl { background:#f0f0f0; font-weight:bold; width:33%; white-space:nowrap; }
+.pr-decl { border:1px solid #000; padding:5px 8px; font-size:9px; font-style:italic; margin:7px 0; }
+.pr-sig-row { display:flex; justify-content:space-between; margin-top:26px; }
+.pr-sig { text-align:center; width:28%; }
+.pr-sig-line { border-top:1px solid #000; margin-bottom:3px; }
+.pr-sig-label { font-size:8.5px; }
+
+/* Documents section in print — each doc on its own page */
+.pr-doc-page {
+  page-break-before: always;
+  padding-top: 8mm;
+}
+.pr-doc-page-header {
+  text-align:center;
+  font-size:11px; font-weight:bold; margin-bottom:6px;
+  border-bottom:1.5px solid #000; padding-bottom:4px;
+  text-transform:uppercase; letter-spacing:.5px;
+}
+.pr-doc-page-label {
+  font-size:13px; font-weight:bold; color:#000;
+}
+.pr-doc-page-sub {
+  font-size:9px; color:#555; margin-top:2px; font-weight:normal;
+}
+.pr-doc-img-wrap {
+  text-align:center; margin-top:10mm;
+  border:1.5px solid #999; padding:8px; display:inline-block; width:100%;
+}
+.pr-doc-img-wrap img {
+  max-width:100%; max-height:200mm; object-fit:contain; display:block; margin:0 auto;
+}
+
+@media print {
+  .pr-doc-page { page-break-before: always; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="school-header">
+  <div class="tricolor-stripe"></div>
+  <div class="header-body">
+    <div class="hlogo">🏫</div>
+    <div class="htext">
+      <div class="hname-hi" id="hdr-name-hi">बिहार सरकारी विद्यालय</div>
+      <div class="hname-en" id="hdr-name-en">Bihar Government School</div>
+      <div class="hbadges">
+        <span class="hbadge" id="hdr-udise">Bihar Govt. School</span>
+        <span class="hbadge" id="hdr-dist">Bihar</span>
+      </div>
+    </div>
+  </div>
+  <div class="hdivider"></div>
+  <div class="hbanner">✦ छात्र प्रवेश पंजीकरण फॉर्म — Student Admission Registration Form ✦</div>
+</div>
+
+<div class="container">
+
+<!-- ══ STEPS ══ -->
+<div class="steps" id="steps-bar">
+  <div class="step active" id="s1i"><div class="step-dot">1</div><div class="step-label">Personal<br>Info</div></div>
+  <div class="step-line" id="l1"></div>
+  <div class="step" id="s2i"><div class="step-dot">2</div><div class="step-label">Address &<br>Academic</div></div>
+  <div class="step-line" id="l2"></div>
+  <div class="step" id="s3i"><div class="step-dot">3</div><div class="step-label">Documents<br>& Declare</div></div>
+  <div class="step-line" id="l3"></div>
+  <div class="step" id="s4i"><div class="step-dot">✓</div><div class="step-label">Print<br>Form</div></div>
+</div>
+
+<!-- ══════════════════ SCREEN 1 ══════════════════ -->
+<div id="sc1" class="screen active">
+
+  <!-- School Name Setup -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon">🏫</div>
+      <div>
+        <h3>School Details / विद्यालय विवरण</h3>
+        <p>Apne school ka naam bharein (ek baar)</p>
+      </div>
+    </div>
+    <div class="field">
+      <label><span class="en">School Name (Hindi)</span><span class="hi">विद्यालय का नाम (हिंदी में)</span><span class="req">*</span></label>
+      <input type="text" id="s-name-hi" placeholder="जैसे: उत्क्रमित मध्य विद्यालय गढ़वा" style="font-family:'Noto Sans Devanagari',sans-serif;" oninput="updateHeader()">
+      <div class="field-error" id="e-s-name-hi">School ka naam zaroori hai</div>
+    </div>
+    <div class="field">
+      <label><span class="en">School Name (English)</span><span class="hi">अंग्रेजी में नाम</span></label>
+      <input type="text" id="s-name-en" placeholder="e.g. U.M.S Garhwa Katouna" oninput="this.value=this.value.toUpperCase(); updateHeader()">
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">UDISE Code</span><span class="hi">UDISE कोड</span></label>
+        <input type="text" id="s-udise" placeholder="10 digit code" maxlength="11" oninput="updateHeader()">
+      </div>
+      <div class="field">
+        <label><span class="en">District / जिला</span></label>
+        <input type="text" id="s-dist" placeholder="e.g. Jamui" oninput="this.value=this.value.toUpperCase(); updateHeader()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Passport Photo -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon">📷</div>
+      <div>
+        <h3>Passport Photo / पासपोर्ट फोटो</h3>
+        <p>Chhatra ki recent photo upload karein</p>
+      </div>
+    </div>
+    <div class="photo-row">
+      <label class="photo-box" for="photo-input">
+        <span>📷</span><span>Photo</span>
+        <img id="photo-preview" alt="Photo">
+        <input type="file" id="photo-input" accept="image/*" onchange="previewPhoto(this)">
+      </label>
+      <div class="photo-rules">
+        <p>
+          <strong>Rules / नियम:</strong><br>
+          ✅ White background<br>
+          ✅ Face clearly visible<br>
+          ✅ JPG/PNG format<br>
+          ✅ Max size: 2MB<br>
+          ⚠️ <strong>Photo zaroori hai</strong>
+        </p>
+      </div>
+    </div>
+    <div class="field-error" id="e-photo" style="margin-top:8px;">Photo upload karna zaroori hai</div>
+  </div>
+
+  <!-- Personal Info -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon">👤</div>
+      <div>
+        <h3>Personal Information / व्यक्तिगत जानकारी</h3>
+        <p>* marked fields are required</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label><span class="en">Student Full Name</span><span class="hi">छात्र/छात्रा का पूरा नाम</span><span class="req">*</span></label>
+      <input type="text" id="f-name" placeholder="CAPITAL LETTERS mein likhein" oninput="this.value=this.value.toUpperCase()">
+      <div class="field-error" id="e-name">Naam zaroori hai</div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Admission No.</span><span class="hi">प्रवेश संख्या</span></label>
+        <input type="text" id="f-adm-no" placeholder="Optional">
+      </div>
+      <div class="field">
+        <label><span class="en">Roll Number</span><span class="hi">रोल नंबर</span></label>
+        <input type="text" id="f-roll-no" placeholder="Optional">
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Date of Birth</span><span class="hi">जन्म तिथि</span><span class="req">*</span></label>
+        <input type="date" id="f-dob" min="1995-01-01" max="2020-12-31">
+        <div class="field-error" id="e-dob">DOB zaroori hai</div>
+      </div>
+      <div class="field">
+        <label><span class="en">Gender</span><span class="hi">लिंग</span><span class="req">*</span></label>
+        <select id="f-gender">
+          <option value="">-- चुनें --</option>
+          <option value="Male / पुरुष">Male / पुरुष</option>
+          <option value="Female / महिला">Female / महिला</option>
+          <option value="Other / अन्य">Other / अन्य</option>
+        </select>
+        <div class="field-error" id="e-gender">Gender select karein</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Father's Name</span><span class="hi">पिता का नाम</span><span class="req">*</span></label>
+        <input type="text" id="f-father" placeholder="" oninput="this.value=this.value.toUpperCase()">
+        <div class="field-error" id="e-father">Pita ka naam zaroori hai</div>
+      </div>
+      <div class="field">
+        <label><span class="en">Mother's Name</span><span class="hi">माता का नाम</span><span class="req">*</span></label>
+        <input type="text" id="f-mother" placeholder="" oninput="this.value=this.value.toUpperCase()">
+        <div class="field-error" id="e-mother">Mata ka naam zaroori hai</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Father's Occupation</span><span class="hi">पिता का व्यवसाय</span></label>
+        <input type="text" id="f-focc" placeholder="e.g. Farmer, Service" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <div class="field">
+        <label><span class="en">Annual Income</span><span class="hi">वार्षिक आय</span></label>
+        <input type="text" id="f-income-amt" placeholder="e.g. 60000">
+      </div>
+    </div>
+
+    <div class="field">
+      <label><span class="en">Mobile Number</span><span class="hi">मोबाइल नंबर</span><span class="req">*</span></label>
+      <input type="tel" id="f-mobile" placeholder="10 digit mobile number" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'')">
+      <div class="field-hint">Parent/Guardian ka number</div>
+      <div class="field-error" id="e-mobile">Valid 10-digit mobile number daalo</div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Religion</span><span class="hi">धर्म</span></label>
+        <select id="f-religion">
+          <option value="">-- Select --</option>
+          <option>Hindu</option><option>Muslim</option><option>Christian</option>
+          <option>Sikh</option><option>Buddhist</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><span class="en">Caste Category</span><span class="hi">जाति वर्ग</span><span class="req">*</span></label>
+        <select id="f-category">
+          <option value="">-- Select --</option>
+          <option>General</option><option>OBC</option><option>EBC</option>
+          <option>BC</option><option>SC</option><option>ST</option><option>EWS</option>
+        </select>
+        <div class="field-error" id="e-category">Category select karein</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Blood Group</span><span class="hi">रक्त समूह</span></label>
+        <select id="f-blood">
+          <option value="">-- Select --</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          <option>Unknown</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><span class="en">Differently Abled</span><span class="hi">दिव्यांग</span></label>
+        <select id="f-disabled">
+          <option value="No / नहीं">No / नहीं</option>
+          <option value="Yes / हाँ">Yes / हाँ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label><span class="en">Student Aadhar No.</span><span class="hi">छात्र का आधार नंबर</span></label>
+      <input type="text" id="f-aadhar" placeholder="12 digit" maxlength="14" oninput="fmtAadhar(this)">
+    </div>
+
+    <div class="field">
+      <label><span class="en">Parent Aadhar No.</span><span class="hi">माता / पिता का आधार नंबर</span><span class="req">*</span></label>
+      <div class="radio-group" id="parent-radio-group">
+        <label class="radio-option" id="radio-father" onclick="selectParent('father')">
+          <div class="radio-circle" id="rc-father"></div>
+          <span>👨 Father / पिता</span>
+        </label>
+        <label class="radio-option" id="radio-mother" onclick="selectParent('mother')">
+          <div class="radio-circle" id="rc-mother"></div>
+          <span>👩 Mother / माता</span>
+        </label>
+      </div>
+      <div id="parent-aadhar-box" style="display:none; margin-top:10px;">
+        <input type="text" id="f-parent-aadhar" placeholder="12 digit Aadhar number" maxlength="14" oninput="fmtAadhar(this)">
+        <div class="field-hint" id="parent-aadhar-hint">Pita ka Aadhar number daalo</div>
+      </div>
+      <div class="field-error" id="e-parent-aadhar">Maata ya Pita ka Aadhar zaroori hai</div>
+    </div>
+
+  </div>
+
+  <!-- Bank Details -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon">🏦</div>
+      <div>
+        <h3>Bank Details / बैंक विवरण</h3>
+        <p>Scholarship / छात्रवृत्ति के लिए</p>
+      </div>
+    </div>
+    <div class="field">
+      <label><span class="en">Account Holder</span><span class="hi">खाताधारक</span></label>
+      <select id="f-ac-holder-type" onchange="setHolder(this.value)">
+        <option value="">-- Select --</option>
+        <option value="Self / स्वयं">Self / स्वयं (Student)</option>
+        <option value="Father / पिता">Father / पिता</option>
+        <option value="Mother / माता">Mother / माता</option>
+        <option value="Guardian / अभिभावक">Guardian / अभिभावक</option>
+      </select>
+    </div>
+    <div class="field">
+      <label><span class="en">Account Holder Name</span><span class="hi">खाताधारक का नाम</span></label>
+      <input type="text" id="f-ac-name" placeholder="Jaise passbook mein ho" oninput="this.value=this.value.toUpperCase()">
+    </div>
+    <div class="field">
+      <label><span class="en">Bank Name</span><span class="hi">बैंक का नाम</span></label>
+      <input type="text" id="f-bank-name" placeholder="e.g. State Bank of India">
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Account Number</span><span class="hi">खाता संख्या</span></label>
+        <input type="text" id="f-ac-no" placeholder="Account number" maxlength="20" oninput="this.value=this.value.replace(/\D/g,'')">
+      </div>
+      <div class="field">
+        <label><span class="en">IFSC Code</span><span class="hi">IFSC कोड</span></label>
+        <input type="text" id="f-ifsc" placeholder="e.g. SBIN0001234" maxlength="11" oninput="this.value=this.value.toUpperCase()">
+        <div class="field-hint">11 character (passbook pe)</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="goStep2()">अगला चरण / Next Step →</button>
+</div><!-- /sc1 -->
+
+<!-- ══════════════════ SCREEN 2 ══════════════════ -->
+<div id="sc2" class="screen">
+
+  <!-- Address -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon">🏠</div>
+      <div>
+        <h3>Address / पता</h3>
+        <p>Permanent address likhein</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Village / Town</span><span class="hi">ग्राम / शहर</span><span class="req">*</span></label>
+        <input type="text" id="f-village" oninput="this.value=this.value.toUpperCase()">
+        <div class="field-error" id="e-village">Village/Town zaroori hai</div>
+      </div>
+      <div class="field">
+        <label><span class="en">Post Office (P.O.)</span><span class="hi">डाकघर</span></label>
+        <input type="text" id="f-po" oninput="this.value=this.value.toUpperCase()">
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Police Station (P.S.)</span><span class="hi">थाना</span></label>
+        <input type="text" id="f-ps" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <div class="field">
+        <label><span class="en">PIN Code</span><span class="hi">पिन कोड</span></label>
+        <input type="text" id="f-pin" placeholder="6 digit" maxlength="6" oninput="this.value=this.value.replace(/\D/g,'')">
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">District / जिला</span><span class="req">*</span></label>
+        <input type="text" id="f-district" oninput="this.value=this.value.toUpperCase()">
+        <div class="field-error" id="e-district">District zaroori hai</div>
+      </div>
+      <div class="field">
+        <label><span class="en">State / राज्य</span></label>
+        <input type="text" id="f-state" value="BIHAR" oninput="this.value=this.value.toUpperCase()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Academic -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon">📚</div>
+      <div>
+        <h3>Academic Details / शैक्षिक विवरण</h3>
+        <p>Admission class aur previous school</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Admission in Class</span><span class="hi">प्रवेश कक्षा</span><span class="req">*</span></label>
+        <select id="f-class" onchange="onClassChange(this.value)">
+          <option value="">-- Class --</option>
+          <option value="1">Class 1</option><option value="2">Class 2</option>
+          <option value="3">Class 3</option><option value="4">Class 4</option>
+          <option value="5">Class 5</option><option value="6">Class 6</option>
+          <option value="7">Class 7</option><option value="8">Class 8</option>
+          <option value="9">Class 9</option><option value="10">Class 10</option>
+          <option value="11">Class 11</option><option value="12">Class 12</option>
+        </select>
+        <div class="field-error" id="e-class">Class select karein</div>
+      </div>
+      <div class="field">
+        <label><span class="en">Medium</span><span class="hi">माध्यम</span></label>
+        <select id="f-medium">
+          <option value="Hindi Medium">Hindi Medium</option>
+          <option value="English Medium">English Medium</option>
+          <option value="Urdu Medium">Urdu Medium</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Stream (only class 11 & 12) -->
+    <div id="stream-section">
+      <div class="field">
+        <label><span class="en">Stream / संकाय</span><span class="req">*</span></label>
+        <select id="f-stream" onchange="onStreamChange(this.value)">
+          <option value="">-- Stream Select Karein --</option>
+          <option value="Science / विज्ञान">Science / विज्ञान</option>
+          <option value="Commerce / वाणिज्य">Commerce / वाणिज्य</option>
+          <option value="Arts / Humanities / कला">Arts / Humanities / कला</option>
+          <option value="Vocational / व्यावसायिक">Vocational / व्यावसायिक</option>
+        </select>
+        <div class="field-error" id="e-stream">Stream select karein</div>
+      </div>
+
+      <!-- Subject Combination (appears after stream selection) -->
+      <div id="subject-section">
+        <div class="field">
+          <label><span class="en">Subject Combination / विषय संयोजन</span><span class="req">*</span></label>
+          <div class="subj-info-box" id="subj-compulsory-box"></div>
+          <div class="subj-grid" id="subj-optional-grid"></div>
+          <div class="field-hint" id="subj-hint"></div>
+          <div class="field-error" id="e-subject">Subjects select karein</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Previous School</span><span class="hi">पिछला विद्यालय</span></label>
+        <input type="text" id="f-prev-school" placeholder="Previous school name" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <div class="field">
+        <label><span class="en">Pass Year</span><span class="hi">उत्तीर्ण वर्ष</span></label>
+        <select id="f-pass-year">
+          <option value="">-- Year --</option>
+          <script>for(let y=2026;y>=2010;y--) document.write(`<option>${y}</option>`);</script>
+        </select>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label><span class="en">Marks / % Obtained</span><span class="hi">प्राप्त अंक / प्रतिशत</span></label>
+        <input type="text" id="f-marks" placeholder="e.g. 450/500 or 90%">
+      </div>
+      <div class="field">
+        <label><span class="en">Admission Date</span><span class="hi">प्रवेश तिथि</span></label>
+        <input type="date" id="f-adm-date">
+      </div>
+    </div>
+
+  </div>
+
+  <button class="btn-primary" onclick="goStep3()">अगला चरण / Next Step →</button>
+  <button class="btn-secondary" onclick="goBack(1)">← वापस / Back</button>
+</div><!-- /sc2 -->
+
+<!-- ══════════════════ SCREEN 3 ══════════════════ -->
+<div id="sc3" class="screen">
+
+  <!-- Documents -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon">📄</div>
+      <div>
+        <h3>Documents / दस्तावेज़</h3>
+        <p>Upload karein — print mein automatically add ho jaayenge</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label><span class="en">Student Aadhar Card</span><span class="hi">छात्र का आधार कार्ड</span><span class="req">*</span></label>
+      <label class="upload-box" id="box-aadhar" for="up-aadhar">
+        <div class="up-icon">🪪</div>
+        <div class="up-title">Student Aadhar Card</div>
+        <div class="up-sub">JPG, PNG · Max 2MB</div>
+        <input type="file" id="up-aadhar" accept="image/*" onchange="handleUpload('box-aadhar','up-aadhar','prev-aadhar','Student Aadhar')">
+        <div class="up-preview" id="prev-aadhar"><img id="img-aadhar" src="" alt=""></div>
+      </label>
+      <div class="field-error" id="e-aadhar">Aadhar card upload karna zaroori hai</div>
+    </div>
+
+    <div class="field" id="slc-field">
+      <label><span class="en">Transfer Certificate / SLC</span><span class="hi">स्थानांतरण प्रमाण पत्र</span></label>
+      <label class="upload-box" id="box-slc" for="up-slc">
+        <div class="up-icon">📜</div>
+        <div class="up-title">T.C. / SLC</div>
+        <div class="up-sub">JPG, PNG · Max 2MB</div>
+        <input type="file" id="up-slc" accept="image/*" onchange="handleUpload('box-slc','up-slc','prev-slc','Transfer Certificate')">
+        <div class="up-preview" id="prev-slc"><img id="img-slc" src="" alt=""></div>
+      </label>
+    </div>
+
+    <div class="field">
+      <label><span class="en">Caste Certificate</span><span class="hi">जाति प्रमाण पत्र</span></label>
+      <label class="upload-box" id="box-caste" for="up-caste">
+        <div class="up-icon">📋</div>
+        <div class="up-title">Caste Certificate / जाति प्रमाण</div>
+        <div class="up-sub">JPG, PNG · Max 2MB · Optional</div>
+        <input type="file" id="up-caste" accept="image/*" onchange="handleUpload('box-caste','up-caste','prev-caste','Caste Certificate')">
+        <div class="up-preview" id="prev-caste"><img id="img-caste" src="" alt=""></div>
+      </label>
+    </div>
+
+    <div class="field">
+      <label><span class="en">Income Certificate</span><span class="hi">आय प्रमाण पत्र</span></label>
+      <label class="upload-box" id="box-income" for="up-income">
+        <div class="up-icon">💰</div>
+        <div class="up-title">Income Certificate / आय प्रमाण</div>
+        <div class="up-sub">JPG, PNG · Max 2MB · Optional</div>
+        <input type="file" id="up-income" accept="image/*" onchange="handleUpload('box-income','up-income','prev-income','Income Certificate')">
+        <div class="up-preview" id="prev-income"><img id="img-income" src="" alt=""></div>
+      </label>
+    </div>
+
+    <div class="field">
+      <label><span class="en">Bank Passbook</span><span class="hi">बैंक पासबुक</span></label>
+      <label class="upload-box" id="box-passbook" for="up-passbook">
+        <div class="up-icon">🏦</div>
+        <div class="up-title">Bank Passbook (First Page)</div>
+        <div class="up-sub">JPG, PNG · Max 2MB · Optional</div>
+        <input type="file" id="up-passbook" accept="image/*" onchange="handleUpload('box-passbook','up-passbook','prev-passbook','Bank Passbook')">
+        <div class="up-preview" id="prev-passbook"><img id="img-passbook" src="" alt=""></div>
+      </label>
+    </div>
+
+    <div class="field">
+      <label><span class="en">Birth Certificate / Marksheet</span><span class="hi">जन्म प्रमाण / अंकपत्र</span></label>
+      <label class="upload-box" id="box-birth" for="up-birth">
+        <div class="up-icon">📑</div>
+        <div class="up-title">Birth Cert / Marksheet</div>
+        <div class="up-sub">JPG, PNG · Max 2MB · Optional</div>
+        <input type="file" id="up-birth" accept="image/*" onchange="handleUpload('box-birth','up-birth','prev-birth','Birth Cert / Marksheet')">
+        <div class="up-preview" id="prev-birth"><img id="img-birth" src="" alt=""></div>
+      </label>
+    </div>
+
+    <div class="field">
+      <label><span class="en">Any Other Document</span><span class="hi">अन्य दस्तावेज़</span></label>
+      <label class="upload-box" id="box-other" for="up-other">
+        <div class="up-icon">📂</div>
+        <div class="up-title">Other Document</div>
+        <div class="up-sub">JPG, PNG · Max 2MB · Optional</div>
+        <input type="file" id="up-other" accept="image/*" onchange="handleUpload('box-other','up-other','prev-other','Other Document')">
+        <div class="up-preview" id="prev-other"><img id="img-other" src="" alt=""></div>
+      </label>
+    </div>
+
+  </div>
+
+  <!-- Declaration -->
+  <div class="card">
+    <div class="card-title">
+      <div class="card-icon">✍️</div>
+      <div><h3>Declaration / घोषणा</h3></div>
+    </div>
+    <p style="font-size:11.5px; color:var(--muted); line-height:1.9; margin-bottom:12px;">
+      मैं घोषणा करता/करती हूँ कि ऊपर दी गई सभी जानकारी सही और सत्य है।<br>
+      <em>I hereby declare that all the information provided above is true and correct to the best of my knowledge.</em>
+    </p>
+    <input type="checkbox" id="f-declare" style="display:none;">
+    <div class="declare-wrap" id="declare-wrap" onclick="toggleDeclare()">
+      <div class="cbox" id="declare-cbox"><span id="dtick" style="display:none;">✓</span></div>
+      <div class="declare-text">Main agree karta/karti hoon — मैं सहमत हूँ <span style="color:var(--red)">*</span></div>
+    </div>
+    <div class="field-error" id="e-declare">Declaration zaroori hai</div>
+  </div>
+
+  <button class="btn-primary" onclick="goStep4()">✅ Form Complete Karein →</button>
+  <button class="btn-secondary" onclick="goBack(2)">← वापस / Back</button>
+</div><!-- /sc3 -->
+
+<!-- ══════════════════ SCREEN 4: SUCCESS + PRINT ══════════════════ -->
+<div id="sc4" class="screen">
+
+  <div class="success-banner">
+    <div class="sl">🎉 Registration Complete!</div>
+    <div class="sn" id="disp-name">—</div>
+    <div class="ss" id="disp-class">—</div>
+    <div class="sd" id="disp-time">—</div>
+  </div>
+
+  <div class="save-note">
+    🖨️ <strong>Ab form print karein.</strong> Uploaded documents bhi automatically print mein add ho jaayenge. School mein jama karne ke liye yeh printout use karein.
+  </div>
+
+  <div class="sum-card">
+    <h3>📋 Form Summary</h3>
+    <div class="sum-row"><span class="sl2">Student Name</span><span class="sv" id="sum-name">—</span></div>
+    <div class="sum-row"><span class="sl2">Father's Name</span><span class="sv" id="sum-father">—</span></div>
+    <div class="sum-row"><span class="sl2">Date of Birth</span><span class="sv" id="sum-dob">—</span></div>
+    <div class="sum-row"><span class="sl2">Gender</span><span class="sv" id="sum-gender">—</span></div>
+    <div class="sum-row"><span class="sl2">Category</span><span class="sv" id="sum-cat">—</span></div>
+    <div class="sum-row"><span class="sl2">Admission Class</span><span class="sv" id="sum-class">—</span></div>
+    <div class="sum-row"><span class="sl2">Stream</span><span class="sv" id="sum-stream">—</span></div>
+    <div class="sum-row"><span class="sl2">Mobile</span><span class="sv" id="sum-mobile">—</span></div>
+    <div class="sum-row"><span class="sl2">School</span><span class="sv" id="sum-school">—</span></div>
+    <div class="sum-row"><span class="sl2">Documents Uploaded</span><span class="sv" id="sum-docs">—</span></div>
+  </div>
+
+  <button class="btn-print" onclick="doPrint()">🖨️ Form Print Karein (with Documents)</button>
+  <button class="btn-secondary" onclick="goBack(3)" style="margin-top:0;">← Wapas Jaao / Edit Karein</button>
+
+</div><!-- /sc4 -->
+
+</div><!-- /container -->
+
+<!-- ══════════════════════════════════════════════
+     PRINT PAGE
+     ══════════════════════════════════════════════ -->
+<div id="print-page">
+
+  <div class="pr-tricolor"></div>
+
+  <div class="pr-header">
+    <div class="pr-school" id="pr-school-hi">—</div>
+    <div class="pr-sub" id="pr-school-en">—</div>
+    <div class="pr-sub" id="pr-school-meta">Bihar Govt. School</div>
+    <div class="pr-title">छात्र प्रवेश पंजीकरण फॉर्म / Student Admission Registration Form</div>
+    <div id="pr-adm-date-line" style="font-size:10px; margin-top:3px; color:#444;"></div>
+  </div>
+
+  <!-- Top row: details + photo -->
+  <div class="pr-top-row">
+    <div style="flex:1; margin-right:10px;">
+      <div class="pr-sec">व्यक्तिगत जानकारी / Personal Details</div>
+      <table class="pr-table">
+        <tr><td class="lbl">नाम / Name</td><td id="pr-name" colspan="3">—</td></tr>
+        <tr>
+          <td class="lbl">Adm. No.</td><td id="pr-adm-no">—</td>
+          <td class="lbl">Roll No.</td><td id="pr-roll-no">—</td>
+        </tr>
+        <tr>
+          <td class="lbl">DOB / जन्म तिथि</td><td id="pr-dob">—</td>
+          <td class="lbl">Gender / लिंग</td><td id="pr-gender">—</td>
+        </tr>
+        <tr>
+          <td class="lbl">Category / वर्ग</td><td id="pr-cat">—</td>
+          <td class="lbl">Blood Group</td><td id="pr-blood">—</td>
+        </tr>
+        <tr><td class="lbl">Aadhar No.</td><td id="pr-aadhar" colspan="3">—</td></tr>
+        <tr><td class="lbl">Mobile / मोबाइल</td><td id="pr-mobile" colspan="3">—</td></tr>
+        <tr>
+          <td class="lbl">Religion / धर्म</td><td id="pr-religion">—</td>
+          <td class="lbl">Diff. Abled</td><td id="pr-disabled">—</td>
+        </tr>
+      </table>
+    </div>
+    <div class="pr-photo-box" id="pr-photo-box">
+      <img id="pr-photo" src="" alt="" style="display:none;">
+      <span class="pr-photo-text" id="pr-photo-txt">PHOTO</span>
+    </div>
+  </div>
+
+  <!-- Parents -->
+  <div class="pr-sec">माता-पिता / Parents Details</div>
+  <table class="pr-table">
+    <tr><td class="lbl">Father's Name / पिता का नाम</td><td id="pr-father" colspan="3">—</td></tr>
+    <tr><td class="lbl">Mother's Name / माता का नाम</td><td id="pr-mother" colspan="3">—</td></tr>
+    <tr>
+      <td class="lbl" id="pr-parent-aadhar-lbl">Parent's Aadhar</td><td id="pr-parent-aadhar">—</td>
+      <td class="lbl">Father's Occupation</td><td id="pr-focc">—</td>
+    </tr>
+    <tr>
+      <td class="lbl">Annual Income</td><td id="pr-income">—</td>
+      <td class="lbl"> </td><td> </td>
+    </tr>
+  </table>
+
+  <!-- Academic -->
+  <div class="pr-sec">शैक्षिक विवरण / Academic Details</div>
+  <table class="pr-table">
+    <tr>
+      <td class="lbl">Admission Class</td><td id="pr-class">—</td>
+      <td class="lbl">Medium</td><td id="pr-medium">—</td>
+    </tr>
+    <tr id="pr-stream-row" style="display:none;">
+      <td class="lbl">Stream / संकाय</td><td id="pr-stream" colspan="3">—</td>
+    </tr>
+    <tr id="pr-subject-row" style="display:none;">
+      <td class="lbl">Subjects / विषय</td><td id="pr-subjects" colspan="3">—</td>
+    </tr>
+    <tr>
+      <td class="lbl">Previous School</td><td id="pr-prev-school" colspan="3">—</td>
+    </tr>
+    <tr>
+      <td class="lbl">Pass Year</td><td id="pr-pass-year">—</td>
+      <td class="lbl">Marks / %</td><td id="pr-marks">—</td>
+    </tr>
+    <tr>
+      <td class="lbl">Admission Date</td><td id="pr-adm-date">—</td>
+      <td class="lbl"> </td><td> </td>
+    </tr>
+  </table>
+
+  <!-- Address -->
+  <div class="pr-sec">पता / Address</div>
+  <table class="pr-table">
+    <tr>
+      <td class="lbl">Village / ग्राम</td><td id="pr-village">—</td>
+      <td class="lbl">P.O.</td><td id="pr-po">—</td>
+    </tr>
+    <tr>
+      <td class="lbl">P.S.</td><td id="pr-ps">—</td>
+      <td class="lbl">PIN Code</td><td id="pr-pin">—</td>
+    </tr>
+    <tr>
+      <td class="lbl">District / जिला</td><td id="pr-district">—</td>
+      <td class="lbl">State / राज्य</td><td id="pr-state">—</td>
+    </tr>
+  </table>
+
+  <!-- Bank -->
+  <div class="pr-sec">बैंक विवरण / Bank Details</div>
+  <table class="pr-table">
+    <tr>
+      <td class="lbl">Account Holder</td><td id="pr-ac-holder">—</td>
+      <td class="lbl">Holder Name</td><td id="pr-ac-name">—</td>
+    </tr>
+    <tr>
+      <td class="lbl">Bank Name</td><td id="pr-bank-name" colspan="3">—</td>
+    </tr>
+    <tr>
+      <td class="lbl">Account No.</td><td id="pr-ac-no">—</td>
+      <td class="lbl">IFSC Code</td><td id="pr-ifsc">—</td>
+    </tr>
+  </table>
+
+  <!-- Declaration -->
+  <div class="pr-decl">
+    मैं घोषणा करता/करती हूँ कि ऊपर दी गई सभी जानकारी मेरी जानकारी के अनुसार सही और सत्य है। यदि कोई जानकारी गलत पाई गई तो मेरा प्रवेश निरस्त किया जा सकता है।<br>
+    <em>I hereby declare that all information provided above is true and correct to the best of my knowledge. If any information is found to be false, my admission may be cancelled.</em>
+  </div>
+
+  <!-- Signatures -->
+  <div class="pr-sig-row">
+    <div class="pr-sig">
+      <div class="pr-sig-line"></div>
+      <div class="pr-sig-label">Student's Signature<br>छात्र / छात्रा के हस्ताक्षर</div>
+    </div>
+    <div class="pr-sig">
+      <div class="pr-sig-line"></div>
+      <div class="pr-sig-label">Parent / Guardian Signature<br>अभिभावक के हस्ताक्षर</div>
+    </div>
+    <div class="pr-sig">
+      <div class="pr-sig-line"></div>
+      <div class="pr-sig-label">School Seal & Signature<br>प्रधानाध्यापक हस्ताक्षर</div>
+    </div>
+  </div>
+
+  <!-- ══ DOCUMENTS: Each on its own page ══ -->
+  <div id="pr-docs-section" style="display:none;">
+    <!-- Pages inserted by JS, each with page-break-before -->
+  </div>
+
+</div><!-- /print-page -->
+
+<script>
+// ── Globals ──
+const docImages = {};
+let selectedParent = ''; // 'father' or 'mother'
+let selectedSubjects = [];
+
+// ────────────────────────────────────────
+// SUBJECT DATA per stream (Bihar board)
+// ────────────────────────────────────────
+const STREAM_SUBJECTS = {
+  'Science / विज्ञान': {
+    compulsory: ['Hindi (हिंदी)', 'English (अंग्रेज़ी)', 'Physics (भौतिकी)', 'Chemistry (रसायन)'],
+    mathBioChoice: true,
+    optional: [
+      'Computer Science (कंप्यूटर)',
+      'Agriculture (कृषि)',
+      'Home Science (गृह विज्ञान)',
+      'Psychology (मनोविज्ञान)'
+    ],
+    choose: 1,
+    hint: 'Pehle PCM ya PCB chunein, phir optional extra subject'
+  },
+  'Commerce / वाणिज्य': {
+    compulsory: ['Hindi (हिंदी)', 'English (अंग्रेज़ी)'],
+    optional: [
+      'Accountancy (लेखाशास्त्र)', 'Business Studies (व्यवसाय)',
+      'Economics (अर्थशास्त्र)', 'Mathematics (गणित)',
+      'Computer Application (कंप्यूटर)', 'Entrepreneurship (उद्यमिता)'
+    ],
+    choose: 3,
+    hint: 'Koi bhi 3 optional subjects chunein'
+  },
+  'Arts / Humanities / कला': {
+    compulsory: ['Hindi (हिंदी)', 'English (अंग्रेज़ी)'],
+    optional: [
+      'History (इतिहास)', 'Geography (भूगोल)', 'Political Science (राजनीति)',
+      'Economics (अर्थशास्त्र)', 'Psychology (मनोविज्ञान)',
+      'Sociology (समाजशास्त्र)', 'Philosophy (दर्शनशास्त्र)',
+      'Sanskrit (संस्कृत)', 'Urdu (उर्दू)', 'Home Science (गृह विज्ञान)',
+      'Music (संगीत)', 'Fine Arts (चित्रकला)'
+    ],
+    choose: 3,
+    hint: 'Koi bhi 3 optional subjects chunein'
+  },
+  'Vocational / व्यावसायिक': {
+    compulsory: ['Hindi (हिंदी)', 'English (अंग्रेज़ी)', 'Foundation Course'],
+    optional: [
+      'IT & Computer (IT/कंप्यूटर)', 'Retail Management (खुदरा)',
+      'Healthcare (स्वास्थ्य)', 'Automobile (ऑटोमोबाइल)',
+      'Agriculture Tech (कृषि तकनीक)', 'Beauty & Wellness (सौंदर्य)',
+      'Media & Entertainment (मीडिया)', 'Electronics (इलेक्ट्रॉनिक्स)'
+    ],
+    choose: 2,
+    hint: 'Koi bhi 2 vocational subjects chunein'
+  }
+};
+
+// ── Header update ──
+function updateHeader() {
+  const hi = v('s-name-hi') || 'बिहार सरकारी विद्यालय';
+  const en = v('s-name-en') || 'BIHAR GOVERNMENT SCHOOL';
+  const udise = v('s-udise');
+  const dist = v('s-dist');
+  document.getElementById('hdr-name-hi').textContent = hi;
+  document.getElementById('hdr-name-en').textContent = en;
+  document.getElementById('hdr-udise').textContent = udise ? 'UDISE: '+udise : 'Bihar Govt. School';
+  document.getElementById('hdr-dist').textContent = dist ? 'Dist: '+dist+', Bihar' : 'Bihar';
+}
+
+// ── Photo preview ──
+function previewPhoto(inp) {
+  const file = inp.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    const img = document.getElementById('photo-preview');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    document.getElementById('photo-input').parentElement.style.border = '2px solid var(--green)';
+  };
+  r.readAsDataURL(file);
+}
+
+// ── Upload handler ──
+function handleUpload(boxId, inputId, prevId, label) {
+  const file = document.getElementById(inputId).files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    const src = e.target.result;
+    docImages[label] = src;
+    const box = document.getElementById(boxId);
+    box.classList.add('done');
+    box.querySelector('.up-title').textContent = '✅ ' + label + ' uploaded';
+    const prevDiv = document.getElementById(prevId);
+    prevDiv.style.display = 'block';
+    prevDiv.querySelector('img').src = src;
+  };
+  r.readAsDataURL(file);
+}
+
+// ── Aadhar format ──
+function fmtAadhar(el) {
+  let val = el.value.replace(/\D/g,'').substring(0,12);
+  el.value = val.replace(/(\d{4})(\d{4})(\d{0,4})/,'$1 $2 $3').trim();
+}
+
+// ── Parent radio selection ──
+function selectParent(who) {
+  selectedParent = who;
+  document.getElementById('radio-father').classList.toggle('selected', who==='father');
+  document.getElementById('radio-mother').classList.toggle('selected', who==='mother');
+  const box = document.getElementById('parent-aadhar-box');
+  const hint = document.getElementById('parent-aadhar-hint');
+  box.style.display = 'block';
+  hint.textContent = who==='father' ? 'Pita ka Aadhar number daalo' : 'Mata ka Aadhar number daalo';
+  document.getElementById('f-parent-aadhar').value = '';
+  document.getElementById('f-parent-aadhar').focus();
+}
+
+// ── Account holder ──
+function setHolder(val) {
+  if (val === 'Self / स्वयं') {
+    document.getElementById('f-ac-name').value = document.getElementById('f-name').value;
+  } else if (val === 'Father / पिता') {
+    document.getElementById('f-ac-name').value = document.getElementById('f-father').value;
+  } else if (val === 'Mother / माता') {
+    document.getElementById('f-ac-name').value = document.getElementById('f-mother').value;
+  }
+}
+
+// ── Class change → show/hide stream ──
+function onClassChange(cls) {
+  const c = parseInt(cls);
+  const ss = document.getElementById('stream-section');
+  if (c === 11 || c === 12) {
+    ss.style.display = 'block';
+  } else {
+    ss.style.display = 'none';
+    document.getElementById('f-stream').value = '';
+    document.getElementById('subject-section').style.display = 'none';
+    selectedSubjects = [];
+    mathBioSelected = '';
+  }
+}
+
+// ── Stream change → show subject combination ──
+function onStreamChange(streamVal) {
+  const sectn = document.getElementById('subject-section');
+  if (!streamVal || !STREAM_SUBJECTS[streamVal]) {
+    sectn.style.display = 'none';
+    selectedSubjects = [];
+    mathBioSelected = '';
+    return;
+  }
+  sectn.style.display = 'block';
+  selectedSubjects = [];
+  mathBioSelected = '';
+  const data = STREAM_SUBJECTS[streamVal];
+
+  // Compulsory box
+  const cbox = document.getElementById('subj-compulsory-box');
+  cbox.innerHTML = `<strong>✅ Compulsory (अनिवार्य):</strong>&nbsp; ${data.compulsory.join(' &nbsp;|&nbsp; ')}`;
+
+  // Optional grid
+  const grid = document.getElementById('subj-optional-grid');
+  grid.innerHTML = '';
+
+  if (data.mathBioChoice) {
+    // ── STEP 1: PCM or PCB ──
+    const step1 = document.createElement('div');
+    step1.style.cssText = 'grid-column:1/-1; margin-bottom:10px;';
+    step1.innerHTML = `
+      <div style="font-size:11.5px; font-weight:700; color:var(--navy); margin-bottom:7px;">
+        📌 Subject Group चुनें <span style="color:var(--red)">*</span>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div class="subj-chip" id="chip-pcm" onclick="selectPCMB('PCM')" style="flex:1; justify-content:center; font-size:13px; font-weight:700; padding:12px;">
+          <div class="sc-box" id="scbox-pcm"></div>
+          📐 PCM &nbsp;<span style="font-size:10px; font-weight:500; color:var(--muted);">(Physics+Chemistry+Math)</span>
+        </div>
+        <div class="subj-chip" id="chip-pcb" onclick="selectPCMB('PCB')" style="flex:1; justify-content:center; font-size:13px; font-weight:700; padding:12px;">
+          <div class="sc-box" id="scbox-pcb"></div>
+          🧬 PCB &nbsp;<span style="font-size:10px; font-weight:500; color:var(--muted);">(Physics+Chemistry+Bio)</span>
+        </div>
+      </div>
+    `;
+    grid.appendChild(step1);
+
+    // ── STEP 2: Extra subject (hidden until PCM/PCB chosen) ──
+    const step2 = document.createElement('div');
+    step2.id = 'extra-subj-section';
+    step2.style.cssText = 'grid-column:1/-1; display:none; margin-bottom:4px;';
+    step2.innerHTML = `
+      <div style="font-size:11.5px; font-weight:700; color:var(--navy); margin-bottom:7px; margin-top:4px;">
+        ➕ अतिरिक्त विषय (Extra Subject) — Optional
+        <span style="font-size:10px; font-weight:400; color:var(--muted);">· Koi ek le sakte hain ya chhod sakte hain</span>
+      </div>
+      <div id="extra-subj-chips" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+    `;
+    grid.appendChild(step2);
+
+
+
+  } else {
+    // Non-science streams
+    data.optional.forEach(subj => {
+      const chip = document.createElement('div');
+      chip.className = 'subj-chip';
+      chip.dataset.subj = subj;
+      chip.innerHTML = `<div class="sc-box"></div><span>${subj}</span>`;
+      chip.onclick = () => toggleSubject(chip, subj, data.choose);
+      grid.appendChild(chip);
+    });
+  }
+
+  document.getElementById('subj-hint').textContent = data.hint;
+  document.getElementById('e-subject').classList.remove('show');
+}
+
+// ── PCM / PCB selection ──
+let mathBioSelected = '';
+function selectPCMB(choice) {
+  mathBioSelected = choice;
+  const pcmChip = document.getElementById('chip-pcm');
+  const pcbChip = document.getElementById('chip-pcb');
+  pcmChip.classList.toggle('chosen', choice === 'PCM');
+  pcbChip.classList.toggle('chosen', choice === 'PCB');
+  document.getElementById('scbox-pcm').textContent = choice === 'PCM' ? '✓' : '';
+  document.getElementById('scbox-pcb').textContent = choice === 'PCB' ? '✓' : '';
+
+  // Extra subject: jo nahi liya wo dikhao (Math ↔ Bio)
+  const extraSection = document.getElementById('extra-subj-section');
+  const extraChips   = document.getElementById('extra-subj-chips');
+  extraSection.style.display = 'block';
+
+  // Reset any previously chosen extra
+  selectedSubjects = selectedSubjects.filter(s => s !== 'Mathematics (गणित)' && s !== 'Biology (जीव विज्ञान)');
+  extraChips.innerHTML = '';
+
+  const extraSubj = choice === 'PCM' ? 'Biology (जीव विज्ञान)' : 'Mathematics (गणित)';
+  const extraIcon = choice === 'PCM' ? '🧬' : '📐';
+
+  const chip = document.createElement('div');
+  chip.className = 'subj-chip';
+  chip.id = 'chip-extra-mathbio';
+  chip.dataset.subj = extraSubj;
+  chip.style.cssText = 'font-size:12.5px; font-weight:600;';
+  chip.innerHTML = `<div class="sc-box" id="scbox-extra"></div>${extraIcon} ${extraSubj}`;
+  chip.onclick = () => {
+    const already = chip.classList.contains('chosen');
+    chip.classList.toggle('chosen', !already);
+    document.getElementById('scbox-extra').textContent = !already ? '✓' : '';
+    if (!already) {
+      if (!selectedSubjects.includes(extraSubj)) selectedSubjects.push(extraSubj);
+    } else {
+      selectedSubjects = selectedSubjects.filter(s => s !== extraSubj);
+    }
+  };
+  extraChips.appendChild(chip);
+
+  document.getElementById('subj-hint').textContent =
+    `${choice} selected ✅ — Extra mein ${extraSubj} le sakte hain (optional)`;
+}
+
+// ── Toggle subject chip ──
+function toggleSubject(chip, subj, maxChoose) {
+  if (chip.classList.contains('chosen')) {
+    chip.classList.remove('chosen');
+    selectedSubjects = selectedSubjects.filter(s => s !== subj);
+  } else {
+    if (selectedSubjects.length >= maxChoose) {
+      // Replace last selection
+      const lastSubj = selectedSubjects[selectedSubjects.length-1];
+      selectedSubjects.pop();
+      document.querySelectorAll('.subj-chip').forEach(c => {
+        if (c.dataset.subj === lastSubj) c.classList.remove('chosen');
+      });
+    }
+    chip.classList.add('chosen');
+    selectedSubjects.push(subj);
+  }
+  const stream = v('f-stream');
+  const data = STREAM_SUBJECTS[stream];
+  if (data) {
+    document.getElementById('subj-hint').textContent =
+      `${selectedSubjects.length}/${data.choose} selected — ${data.hint}`;
+  }
+}
+
+// ── Declaration ──
+function toggleDeclare() {
+  const cb = document.getElementById('f-declare');
+  const wrap = document.getElementById('declare-wrap');
+  const tick = document.getElementById('dtick');
+  cb.checked = !cb.checked;
+  wrap.classList.toggle('on', cb.checked);
+  tick.style.display = cb.checked ? 'inline' : 'none';
+}
+
+// ── Helpers ──
+function v(id) { return (document.getElementById(id)||{}).value || ''; }
+function show(id) { document.getElementById(id).classList.add('show'); }
+function hide(id) { document.getElementById(id).classList.remove('show'); }
+
+// ── Step indicators ──
+function updateSteps(active) {
+  for (let i=1;i<=4;i++) {
+    const el = document.getElementById('s'+i+'i');
+    el.classList.remove('active','done');
+    const ln = document.getElementById('l'+i);
+    if (i < active) { el.classList.add('done'); if(ln) ln.classList.add('done'); }
+    else if (i === active) { el.classList.add('active'); if(ln) ln.classList.remove('done'); }
+    else { if(ln) ln.classList.remove('done'); }
+  }
+}
+
+function showScreen(n) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sc'+n).classList.add('active');
+  updateSteps(n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goBack(n) { showScreen(n); }
+
+// ── Step 1 → 2 ──
+function goStep2() {
+  let ok2 = true;
+  if (!v('s-name-hi')) { show('e-s-name-hi'); ok2=false; } else hide('e-s-name-hi');
+  if (!v('f-name'))    { show('e-name'); ok2=false; } else hide('e-name');
+  if (!v('f-dob'))     { show('e-dob'); ok2=false; } else hide('e-dob');
+  if (!v('f-gender'))  { show('e-gender'); ok2=false; } else hide('e-gender');
+  if (!v('f-father'))  { show('e-father'); ok2=false; } else hide('e-father');
+  if (!v('f-mother'))  { show('e-mother'); ok2=false; } else hide('e-mother');
+  const mob = v('f-mobile').replace(/\D/g,'');
+  if (mob.length !== 10) { show('e-mobile'); ok2=false; } else hide('e-mobile');
+  if (!v('f-category')){ show('e-category'); ok2=false; } else hide('e-category');
+  // Parent aadhar validation
+  const parentAadhar = v('f-parent-aadhar').replace(/\s/g,'');
+  if (!selectedParent || parentAadhar.length < 12) { show('e-parent-aadhar'); ok2=false; } else hide('e-parent-aadhar');
+  if (!ok2) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+  showScreen(2);
+}
+
+// ── Step 2 → 3 ──
+function goStep3() {
+  let ok2 = true;
+  if (!v('f-village'))  { show('e-village'); ok2=false; } else hide('e-village');
+  if (!v('f-district')) { show('e-district'); ok2=false; } else hide('e-district');
+  if (!v('f-class'))    { show('e-class'); ok2=false; } else hide('e-class');
+  const cls = parseInt(v('f-class'));
+  if (cls===11||cls===12) {
+    if (!v('f-stream')) { show('e-stream'); ok2=false; } else hide('e-stream');
+    if (v('f-stream') && STREAM_SUBJECTS[v('f-stream')]) {
+      const data = STREAM_SUBJECTS[v('f-stream')];
+      if (data.mathBioChoice && !mathBioSelected) { show('e-subject'); ok2=false; }
+      else if (!data.mathBioChoice && selectedSubjects.length < data.choose) { show('e-subject'); ok2=false; }
+      else hide('e-subject');
+    }
+  }
+  if (!ok2) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+  showScreen(3);
+}
+
+// ── Step 3 → 4 ──
+function goStep4() {
+  let ok2 = true;
+  if (!docImages['Student Aadhar']) { show('e-aadhar'); ok2=false; } else hide('e-aadhar');
+  if (!document.getElementById('f-declare').checked) { show('e-declare'); ok2=false; } else hide('e-declare');
+  if (!ok2) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+
+  const cls = v('f-class');
+  const stream = v('f-stream');
+  const schoolHi = v('s-name-hi') || 'Bihar Govt. School';
+
+  document.getElementById('disp-name').textContent = v('f-name') || '—';
+  document.getElementById('disp-class').textContent = cls ? 'Class '+cls+(stream?' — '+stream:'') : '—';
+  document.getElementById('disp-time').textContent = 'Submitted: ' + new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
+
+  document.getElementById('sum-name').textContent   = v('f-name') || '—';
+  document.getElementById('sum-father').textContent = v('f-father') || '—';
+  document.getElementById('sum-dob').textContent    = v('f-dob') || '—';
+  document.getElementById('sum-gender').textContent = v('f-gender') || '—';
+  document.getElementById('sum-cat').textContent    = v('f-category') || '—';
+  document.getElementById('sum-class').textContent  = cls ? 'Class '+cls : '—';
+  document.getElementById('sum-stream').textContent = stream || 'N/A (Class 1–10)';
+  document.getElementById('sum-mobile').textContent = v('f-mobile') || '—';
+  document.getElementById('sum-school').textContent = schoolHi;
+
+  const docCount = Object.keys(docImages).length;
+  document.getElementById('sum-docs').textContent = docCount > 0
+    ? docCount + ' document(s): ' + Object.keys(docImages).join(', ')
+    : 'None uploaded';
+
+  fillPrintPage();
+  showScreen(4);
+}
+
+// ── Fill print page ──
+function fillPrintPage() {
+  const set = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val||'—'; };
+  const schoolHi = v('s-name-hi') || 'बिहार सरकारी विद्यालय';
+  const schoolEn = v('s-name-en') || '';
+  const udise    = v('s-udise');
+  const dist     = v('s-dist');
+  const cls      = v('f-class');
+  const stream   = v('f-stream');
+  const c        = parseInt(cls);
+
+  set('pr-school-hi', schoolHi);
+  set('pr-school-en', schoolEn);
+  set('pr-school-meta', ['Bihar Govt. School', udise?'UDISE: '+udise:'', dist?'Dist: '+dist+', Bihar':''].filter(Boolean).join(' | '));
+
+  const admDate = v('f-adm-date');
+  document.getElementById('pr-adm-date-line').textContent = admDate ? 'Admission Date / प्रवेश तिथि: '+admDate : '';
+
+  set('pr-name', v('f-name'));
+  set('pr-adm-no', v('f-adm-no') || 'N/A');
+  set('pr-roll-no', v('f-roll-no') || 'N/A');
+  set('pr-dob', v('f-dob'));
+  set('pr-gender', v('f-gender'));
+  set('pr-cat', v('f-category'));
+  set('pr-blood', v('f-blood') || '—');
+  set('pr-aadhar', v('f-aadhar') || '—');
+  set('pr-mobile', v('f-mobile'));
+  set('pr-religion', v('f-religion') || '—');
+  set('pr-disabled', v('f-disabled'));
+  set('pr-father', v('f-father'));
+  set('pr-mother', v('f-mother'));
+  set('pr-focc', v('f-focc') || '—');
+  set('pr-income', v('f-income-amt') || '—');
+
+  // Parent aadhar with label
+  const parentLabel = selectedParent === 'father' ? "Father's Aadhar / पिता का आधार" : "Mother's Aadhar / माता का आधार";
+  document.getElementById('pr-parent-aadhar-lbl').textContent = parentLabel;
+  set('pr-parent-aadhar', v('f-parent-aadhar') || '—');
+
+  set('pr-class', cls ? 'Class '+cls : '—');
+  set('pr-medium', v('f-medium'));
+  set('pr-prev-school', v('f-prev-school') || '—');
+  set('pr-pass-year', v('f-pass-year') || '—');
+  set('pr-marks', v('f-marks') || '—');
+  set('pr-adm-date', admDate || '—');
+  set('pr-village', v('f-village'));
+  set('pr-po', v('f-po') || '—');
+  set('pr-ps', v('f-ps') || '—');
+  set('pr-pin', v('f-pin') || '—');
+  set('pr-district', v('f-district'));
+  set('pr-state', v('f-state') || 'BIHAR');
+  set('pr-ac-holder', v('f-ac-holder-type') || '—');
+  set('pr-ac-name', v('f-ac-name') || '—');
+  set('pr-bank-name', v('f-bank-name') || '—');
+  set('pr-ac-no', v('f-ac-no') || '—');
+  set('pr-ifsc', v('f-ifsc') || '—');
+
+  // Stream/Subject rows
+  const streamRow   = document.getElementById('pr-stream-row');
+  const subjectRow  = document.getElementById('pr-subject-row');
+  if (c===11||c===12) {
+    streamRow.style.display = '';
+    set('pr-stream', stream || '—');
+    if (mathBioSelected || selectedSubjects.length > 0) {
+      subjectRow.style.display = '';
+      const streamData = STREAM_SUBJECTS[stream];
+      let allSubjects = streamData ? [...streamData.compulsory] : [];
+      if (streamData && streamData.mathBioChoice && mathBioSelected) {
+        // Add the core group subjects
+        if (mathBioSelected === 'PCM') allSubjects.push('Mathematics (गणित)');
+        if (mathBioSelected === 'PCB') allSubjects.push('Biology (जीव विज्ञान)');
+      }
+      // Add any extra/optional chosen
+      allSubjects = [...allSubjects, ...selectedSubjects];
+      set('pr-subjects', allSubjects.join(', '));
+    } else {
+      subjectRow.style.display = 'none';
+    }
+  } else {
+    streamRow.style.display = 'none';
+    subjectRow.style.display = 'none';
+  }
+
+  // Photo
+  const photoImg = document.getElementById('photo-preview');
+  const prPhoto  = document.getElementById('pr-photo');
+  const prPhotoTxt = document.getElementById('pr-photo-txt');
+  if (photoImg && photoImg.src && photoImg.style.display !== 'none') {
+    prPhoto.src = photoImg.src;
+    prPhoto.style.display = 'block';
+    prPhotoTxt.style.display = 'none';
+  }
+
+  // Documents — each on its own page
+  const docSection = document.getElementById('pr-docs-section');
+  docSection.innerHTML = '';
+  const docList = [
+    { key:'Student Aadhar',          label:'Student Aadhar Card', hi:'छात्र का आधार कार्ड' },
+    { key:'Transfer Certificate',    label:'Transfer Certificate / SLC', hi:'स्थानांतरण प्रमाण पत्र' },
+    { key:'Caste Certificate',       label:'Caste Certificate', hi:'जाति प्रमाण पत्र' },
+    { key:'Income Certificate',      label:'Income Certificate', hi:'आय प्रमाण पत्र' },
+    { key:'Bank Passbook',           label:'Bank Passbook', hi:'बैंक पासबुक' },
+    { key:'Birth Cert / Marksheet',  label:'Birth Certificate / Marksheet', hi:'जन्म प्रमाण / अंकपत्र' },
+    { key:'Other Document',          label:'Other Document', hi:'अन्य दस्तावेज़' },
+  ];
+
+  let hasAnyDoc = false;
+  docList.forEach(d => {
+    if (!docImages[d.key]) return;
+    hasAnyDoc = true;
+    const page = document.createElement('div');
+    page.className = 'pr-doc-page';
+    page.innerHTML = `
+      <div class="pr-tricolor" style="margin-bottom:6px;"></div>
+      <div class="pr-doc-page-header">
+        <div class="pr-doc-page-label">${d.label} / ${d.hi}</div>
+        <div class="pr-doc-page-sub">${schoolHi} &nbsp;|&nbsp; ${v('f-name') || '—'} &nbsp;|&nbsp; Class ${cls||'—'}</div>
+      </div>
+      <div class="pr-doc-img-wrap">
+        <img src="${docImages[d.key]}" alt="${d.label}">
+      </div>
+    `;
+    docSection.appendChild(page);
+  });
+
+  docSection.style.display = hasAnyDoc ? 'block' : 'none';
+}
+
+// ── Print ──
+function doPrint() {
+  document.getElementById('print-page').style.display = 'block';
+  window.print();
+  setTimeout(() => {
+    document.getElementById('print-page').style.display = 'none';
+  }, 1200);
+}
+</script>
+</body>
+</html>
